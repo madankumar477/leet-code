@@ -1,0 +1,14 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def reverseList(self, head: ListNode | None) -> ListNode | None:
+        prev = None
+        while head:
+            nxt = head.next   # save it before changing the link
+            head.next = prev
+            prev = head
+            head = nxt
+        return prev
